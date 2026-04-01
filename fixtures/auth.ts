@@ -1,6 +1,6 @@
-import { APIRequestContext } from '@playwright/test';
+import { APIRequestContext, expect } from '@playwright/test';
 
-export async function createToken(request: APIRequestContext) {
+export async function createToken(request: APIRequestContext): Promise<string> {
     const response = await request.post('/auth', {
         data: {
             username: 'admin',
@@ -8,6 +8,11 @@ export async function createToken(request: APIRequestContext) {
         }
     });
     
+    expect(response.ok()).toBeTruthy();
+
     const body = await response.json();
+
+    console.log("Auth token:", body.token);
+    
     return body.token;
 }
